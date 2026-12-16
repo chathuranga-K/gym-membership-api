@@ -8,4 +8,10 @@ public class StudnetMembership extends Membership {
     public StudnetMembership(long membershipID, String membershipType) {
         super(membershipID, membershipType);
     }
+
+    // weekly booking limit for student membership
+    @Override
+    public int weeklyBookingLimit() {
+        return 4;
+    }
 }
