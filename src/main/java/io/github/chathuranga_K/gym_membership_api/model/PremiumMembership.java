@@ -8,4 +8,10 @@ public class PremiumMembership extends Membership{
     public PremiumMembership(long membershipID, String membershipType) {
         super(membershipID, membershipType);
     }
+
+    // weekly booking limit for premium membership
+    @Override
+    public int weeklyBookingLimit() {
+        return 6;
+    }
 }
