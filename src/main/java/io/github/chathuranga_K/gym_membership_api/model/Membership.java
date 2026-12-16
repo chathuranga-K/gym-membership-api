@@ -23,4 +23,6 @@ public abstract class Membership {
     public String getMembershipType() {
         return membershipType;
     }
+
+    public abstract int weeklyBookingLimit();
 }
