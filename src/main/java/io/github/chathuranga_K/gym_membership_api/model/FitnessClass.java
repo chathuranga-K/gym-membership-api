@@ -4,7 +4,7 @@ package io.github.chathuranga_K.gym_membership_api.model;
 import java.time.LocalDateTime;
 
 public class FitnessClass {
-    private long classId;
+    private Long classId;
     private String name;
     private Trainer trainer;
     private int capacity;
@@ -14,7 +14,7 @@ public class FitnessClass {
     public FitnessClass() {}
 
     // Parameterized constructor
-    public FitnessClass(long classId, String name, Trainer trainer, int capacity, LocalDateTime startTime) {
+    public FitnessClass(Long classId, String name, Trainer trainer, int capacity, LocalDateTime startTime) {
         this.classId = classId;
         this.name = name;
         this.trainer = trainer;
@@ -23,9 +23,9 @@ public class FitnessClass {
     }
 
     // ClassId
-    public long getClassId() {
+    public Long getClassId() {
         return classId;}
-    public void setClassId(long classId) {
+    public void setClassId(Long classId) {
         this.classId = classId;}
 
     // Name

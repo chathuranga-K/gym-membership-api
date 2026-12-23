@@ -1,7 +1,7 @@
 package io.github.chathuranga_K.gym_membership_api.model;
 
 public class Member {
-    private long memberId;
+    private Long memberId;
     private String name;
     private String email;
     private Membership membership;
@@ -10,7 +10,7 @@ public class Member {
     public Member() {}
 
     // parameterized constructor
-    public Member(long MemberId, String name, String email, Membership membership) {
+    public Member(Long MemberId, String name, String email, Membership membership) {
         this.memberId = MemberId;
         this.name = name;
         this.email = email;
@@ -18,9 +18,9 @@ public class Member {
     }
 
     // MemberId getter and setter
-    public long getMemberId() {
+    public Long getMemberId() {
         return memberId;}
-    public void setMemberId(long memberId) {
+    public void setMemberId(Long memberId) {
         this.memberId = memberId;}
 
     // Name getter and setter

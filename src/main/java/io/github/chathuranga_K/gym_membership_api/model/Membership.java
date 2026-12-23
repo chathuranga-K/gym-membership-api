@@ -2,20 +2,20 @@ package io.github.chathuranga_K.gym_membership_api.model;
 
 public abstract class Membership {
     // Membership properties
-    private long membershipID;
+    private Long membershipID;
     private String membershipType;
 
     // default constructor
     public Membership() {}
 
     // Parameterized constructor
-    public Membership(long membershipID, String membershipType) {
+    public Membership(Long membershipID, String membershipType) {
         this.membershipID = membershipID;
         this.membershipType = membershipType;
     }
 
     // MembershipID
-    public long getMembershipID() {
+    public Long getMembershipID() {
         return membershipID;
     }
 
@@ -24,5 +24,6 @@ public abstract class Membership {
         return membershipType;
     }
 
+    // set weekly booking limit
     public abstract int weeklyBookingLimit();
 }

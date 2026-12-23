@@ -5,7 +5,7 @@ public class PremiumMembership extends Membership{
     public PremiumMembership() {}
 
     // Parameterized constructor
-    public PremiumMembership(long membershipID, String membershipType) {
+    public PremiumMembership(Long membershipID, String membershipType) {
         super(membershipID, membershipType);
     }
 

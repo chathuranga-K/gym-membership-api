@@ -5,7 +5,7 @@ public class BasicMembership extends Membership {
     public BasicMembership() {}
 
     // Parameterized constructor
-    public BasicMembership(long membershipID, String membershipType) {
+    public BasicMembership(Long membershipID, String membershipType) {
         super(membershipID, membershipType);
     }
 

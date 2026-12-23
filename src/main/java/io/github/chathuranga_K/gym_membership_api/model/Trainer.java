@@ -1,22 +1,22 @@
 package io.github.chathuranga_K.gym_membership_api.model;
 
 public class Trainer {
-    private long trainerId;
+    private Long trainerId;
     private String trainerName;
 
     // default constructor
     public Trainer() {}
 
     // Parameterized constructor
-    public Trainer(long trainerId, String trainerName) {
+    public Trainer(Long trainerId, String trainerName) {
         this.trainerId = trainerId;
         this.trainerName = trainerName;
     }
 
     // TrainerId
-    public long getTrainerId() {
+    public Long getTrainerId() {
         return trainerId;}
-    public void setTrainerId(long trainerId) {
+    public void setTrainerId(Long trainerId) {
         this.trainerId = trainerId;}
 
     // TrainerName

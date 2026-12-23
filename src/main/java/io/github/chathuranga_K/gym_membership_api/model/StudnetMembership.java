@@ -5,7 +5,7 @@ public class StudnetMembership extends Membership {
     public StudnetMembership() {}
 
     // Parameterized constructor
-    public StudnetMembership(long membershipID, String membershipType) {
+    public StudnetMembership(Long membershipID, String membershipType) {
         super(membershipID, membershipType);
     }
 
