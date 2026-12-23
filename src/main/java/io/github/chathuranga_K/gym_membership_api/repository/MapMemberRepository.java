@@ -15,13 +15,13 @@ public class MapMemberRepository implements MemberRepository{
     // saves or updates a member
     @Override
     public void save(Member member) {
-        members.put(member.getMemberID(), member);
+        members.put(member.getMemberId(), member);
     }
 
-    // Returns a member by given ID
+    // Returns a member by given Id
     @Override
-    public Optional<Member> findById(Long id) {
-        return Optional.ofNullable(members.get(id));
+    public Optional<Member> findById(Long Id) {
+        return Optional.ofNullable(members.get(Id));
     }
 
     // Returns all members
@@ -32,10 +32,10 @@ public class MapMemberRepository implements MemberRepository{
                 .toList();
     }
 
-    // Deletes a member by given ID
+    // Deletes a member by given Id
     @Override
-    public void deleteById(Long id) {
-        members.remove(id);
+    public void deleteById(Long Id) {
+        members.remove(Id);
     }
 
 }

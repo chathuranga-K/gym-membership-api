@@ -9,12 +9,12 @@ public interface MemberRepository {
     // saves a member or updates an exisiting member
     void save(Member member);
 
-    // Returns members by given ID
-    Optional<Member> findById(Long id);
+    // Returns members by given Id
+    Optional<Member> findById(Long Id);
 
     // Returns all members
     List<Member> findAll();
 
-    // Deletes a member by given ID
-    void deleteById(Long id);
+    // Deletes a member by given Id
+    void deleteById(Long Id);
 }
