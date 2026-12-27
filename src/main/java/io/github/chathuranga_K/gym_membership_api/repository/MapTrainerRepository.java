@@ -12,6 +12,15 @@ import java.util.Optional;
 public class MapTrainerRepository implements TrainerRepository{
     private final Map<Long, Trainer> trainers = new HashMap<>();
 
+    // Loads sample data for trainers
+    public MapTrainerRepository() {
+        save(new Trainer(1L, "Suwan Peries"));
+        save(new Trainer(2L, "Nuwan Dananjaya"));
+        save(new Trainer(3L, "Kushan Saliyarathna"));
+        save(new Trainer(4L, "Shanika Periyamulla"));
+        save(new Trainer(5L, "Gihan Wanigasuriya"));
+    }
+
     // Save or update a trainer
     @Override
     public void save(Trainer trainer) {
