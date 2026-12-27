@@ -17,4 +17,11 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(Map.of("message", exception.getMessage()));
     }
+
+    // Handles BookingRuleException and returns a 409 response
+    @ExceptionHandler(BookingRuleException.class)
+    public ResponseEntity<Map <String, String>> handleBookingRuleException(BookingRuleException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(Map.of("message", exception.getMessage()));
+    }
 }
