@@ -24,4 +24,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(Map.of("message", exception.getMessage()));
     }
+
+    // Handles IllegalArgumentException and returns a 400 response
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<Map <String, String>> handleInvalidInputException(IllegalArgumentException exception) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("message", exception.getMessage()));
+    }
 }
