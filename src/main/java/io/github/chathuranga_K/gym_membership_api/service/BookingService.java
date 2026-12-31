@@ -35,6 +35,8 @@ public class BookingService {
     public void createBooking(Long memberId, Long classId) {
         Optional<Member> memberOptional = memberRepository.findById(memberId);
         Optional<FitnessClass> fitnessClassOptional = fitnessClassRepository.findById(classId);
+        List<ClassBooking> memberBookings = classBookingRepository.findByMemberId(memberId);
+
 
         // Check if the member is exist
         if (memberOptional.isEmpty()) {
@@ -54,6 +56,15 @@ public class BookingService {
         // Check if the class is already booked by the member
         if (bookedCount >= fitnessClassOptional.get().getCapacity()) {
             throw new BookingRuleException("Fitness class ");
+        }
+
+        // Find if the member has already booked for the given class Id
+        boolean alreadyBooked = memberBookings.stream()
+                .anyMatch(classBooking -> classBooking.getFitnessClass().getClassId().equals(classId));
+
+        // Check if the member has already booked classes
+        if (alreadyBooked) {
+            throw new BookingRuleException("Member has already booked this class. Cannot create a another booking.");
         }
     }
 }
