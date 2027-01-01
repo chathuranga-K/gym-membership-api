@@ -32,7 +32,7 @@ public class BookingService {
     }
 
     // Create a new booking for a member and a fitness class
-    public void createBooking(Long memberId, Long classId) {
+    public ClassBooking createBooking(Long memberId, Long classId) {
         Optional<Member> memberOptional = memberRepository.findById(memberId);
         Optional<FitnessClass> fitnessClassOptional = fitnessClassRepository.findById(classId);
         List<ClassBooking> memberBookings = classBookingRepository.findByMemberId(memberId);
@@ -66,5 +66,27 @@ public class BookingService {
         if (alreadyBooked) {
             throw new BookingRuleException("Member has already booked this class. Cannot create a another booking.");
         }
+
+        // Find the first and last day of the week
+        LocalDate startDate = fitnessClassOptional.get().getStartTime().toLocalDate();
+        LocalDate weekStartDate = startDate.minusDays(startDate.getDayOfWeek().getValue() - 1);
+        LocalDate weekEndDate = weekStartDate.plusDays(6);
+
+        // Count the number of bookings made by the member in the week of the fitness class
+        long weeklyBookingCount = memberBookings.stream()
+                .filter(booking -> !booking.getFitnessClass().getStartTime().toLocalDate().isBefore(weekStartDate)
+                        && !booking.getFitnessClass().getStartTime().toLocalDate().isAfter(weekEndDate))
+                .count();
+
+        int weeklyBookingLimit = memberOptional.get().getMembership().weeklyBookingLimit();
+
+        // Check if the member has exceeded the weekly booking limit
+        if (weeklyBookingCount >= weeklyBookingLimit) {
+            throw new BookingRuleException("Weekly booking limit reached.");
+        }
+
+        ClassBooking newBooking = new ClassBooking(nextBookingId++, memberOptional.get(), fitnessClassOptional.get(), LocalDateTime.now());
+        classBookingRepository.save(newBooking);    // Save the new booking
+        return newBooking;
     }
 }
