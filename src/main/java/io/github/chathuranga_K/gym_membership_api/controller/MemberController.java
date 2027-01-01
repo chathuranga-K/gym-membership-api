@@ -3,6 +3,7 @@ package io.github.chathuranga_K.gym_membership_api.controller;
 import io.github.chathuranga_K.gym_membership_api.model.Member;
 import io.github.chathuranga_K.gym_membership_api.service.MemberService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,5 +22,10 @@ public class MemberController {
     @GetMapping
     public List<Member> getAllMembers() {
         return memberService.getAllMembers();
+    }
+
+    @GetMapping("/{id}")
+    public Member getMemberById(@PathVariable Long id) {
+        return memberService.getMemberById(id);
     }
 }

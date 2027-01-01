@@ -18,4 +18,9 @@ public class MemberService {
     public List<Member> getAllMembers() {
         return memberRepository.findAll();
     }
+
+    // Get a member by given ID
+    public Member getMemberById(Long memberId) {
+        return memberRepository.findById(memberId).orElse(null);
+    }
 }
