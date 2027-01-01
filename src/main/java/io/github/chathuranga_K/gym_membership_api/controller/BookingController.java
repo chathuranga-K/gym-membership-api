@@ -4,14 +4,12 @@ import io.github.chathuranga_K.gym_membership_api.model.ClassBooking;
 import io.github.chathuranga_K.gym_membership_api.service.BookingService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController("/bookings")
+@RestController
+@RequestMapping("/bookings")
 public class BookingController {
     private final BookingService bookingService;
 
@@ -27,8 +25,10 @@ public class BookingController {
     }
 
     // Get all bookings for the member
-    @GetMapping
-    public List<ClassBooking> getBookingsByMemberId(@RequestParam Long memberId) {
+    @GetMapping("member/{memberId}")
+    public List<ClassBooking> getBookingsByMemberId(@PathVariable Long memberId) {
         return bookingService.getAllBookingsByMember(memberId);
     }
 }
+
+
