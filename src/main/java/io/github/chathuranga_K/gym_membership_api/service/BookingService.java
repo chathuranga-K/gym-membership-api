@@ -89,4 +89,8 @@ public class BookingService {
         classBookingRepository.save(newBooking);    // Save the new booking
         return newBooking;
     }
+
+    public List<ClassBooking> getAllBookingsByMember(Long memberId) {
+        return classBookingRepository.findByMemberId(memberId);
+    }
 }
