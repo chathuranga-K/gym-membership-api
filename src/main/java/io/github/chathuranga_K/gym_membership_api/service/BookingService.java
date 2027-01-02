@@ -91,6 +91,12 @@ public class BookingService {
     }
 
     public List<ClassBooking> getAllBookingsByMember(Long memberId) {
+        Optional<Member> memberOptional = memberRepository.findById(memberId);
+
+        // Check if the member is exist, if not throw NotFoundException
+        if (memberOptional.isEmpty()) {
+            throw new NotFoundException("Member", memberId);
+        }
         return classBookingRepository.findByMemberId(memberId);
     }
 }

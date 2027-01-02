@@ -1,10 +1,12 @@
 package io.github.chathuranga_K.gym_membership_api.service;
 
+import io.github.chathuranga_K.gym_membership_api.exception.NotFoundException;
 import io.github.chathuranga_K.gym_membership_api.model.FitnessClass;
 import io.github.chathuranga_K.gym_membership_api.repository.FitnessClassRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class FitnessClassService {
@@ -21,6 +23,12 @@ public class FitnessClassService {
 
     // Get a fitness class by given ID
     public FitnessClass getFitnessClassById(Long classId) {
-        return fitnessClassRepository.findById(classId).orElse(null);
+        Optional<FitnessClass> fitnessClassOptional = fitnessClassRepository.findById(classId);
+
+        // Check if the fitness class exists, if not throw NotFoundException
+        if (fitnessClassOptional.isEmpty()) {
+            throw new NotFoundException("Fitness Class", classId);
+        }
+        return fitnessClassOptional.get();
     }
 }
