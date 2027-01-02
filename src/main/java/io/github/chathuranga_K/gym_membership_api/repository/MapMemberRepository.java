@@ -3,7 +3,7 @@ package io.github.chathuranga_K.gym_membership_api.repository;
 import io.github.chathuranga_K.gym_membership_api.model.BasicMembership;
 import io.github.chathuranga_K.gym_membership_api.model.Member;
 import io.github.chathuranga_K.gym_membership_api.model.PremiumMembership;
-import io.github.chathuranga_K.gym_membership_api.model.StudnetMembership;
+import io.github.chathuranga_K.gym_membership_api.model.StudentMembership;
 import org.springframework.stereotype.Repository;
 
 import java.util.HashMap;
@@ -19,8 +19,8 @@ public class MapMemberRepository implements MemberRepository{
     public MapMemberRepository() {
         save(new Member(1001L, "Withange Diyaguarachchi", "withange.info@gmail.com", new BasicMembership(101L, "Basic")));
         save(new Member(1002L, "Vihanga Perera", "vihanga.perera@gmail.com", new BasicMembership(102L, "Basic")));
-        save(new Member(1003L, "Nuwan Perera", "Nuwan.perera@gmail.com", new StudnetMembership(103L, "Student")));
-        save(new Member(1004L, "Kasun Navod", "kasun.navod@gmail.com", new StudnetMembership(104L, "Student")));
+        save(new Member(1003L, "Nuwan Perera", "Nuwan.perera@gmail.com", new StudentMembership(103L, "Student")));
+        save(new Member(1004L, "Kasun Navod", "kasun.navod@gmail.com", new StudentMembership(104L, "Student")));
         save(new Member(1005L, "Natasha Thanugi", "natasha.thanugi@gmail.com", new PremiumMembership(105L, "Premium")));
 
     }

@@ -1,11 +1,11 @@
 package io.github.chathuranga_K.gym_membership_api.model;
 
-public class StudnetMembership extends Membership {
+public class StudentMembership extends Membership {
     // default constructor
-    public StudnetMembership() {}
+    public StudentMembership() {}
 
     // Parameterized constructor
-    public StudnetMembership(Long membershipID, String membershipType) {
+    public StudentMembership(Long membershipID, String membershipType) {
         super(membershipID, membershipType);
     }
 
